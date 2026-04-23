@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Форма операции</title>
+  <style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .container {
+        max-width: 700px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 10px;
+        padding: 30px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    h1 { color: #333; text-align: center; }
+    .form-row { display: flex; gap: 15px; margin-bottom: 15px; }
+    .form-group { flex: 1; }
+    label { display: block; margin-bottom: 5px; font-weight: bold; }
+    input, select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 5px; }
+    .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+    }
+    .btn-save { background: #48bb78; color: white; }
+    .btn-cancel { background: #718096; color: white; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1 th:if="${operation.id == null}">➕ Добавить операцию</h1>
+  <h1 th:if="${operation.id != null}">✏️ Редактировать операцию</h1>
+
+  <form action="#" th:action="@{/operations/save}" th:object="${operation}" method="post">
+    <input type="hidden" th:field="*{id}" />
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Номер операции:</label>
+        <input type="text" th:field="*{number}" required />
+      </div>
+      <div class="form-group">
+        <label>Дата:</label>
+        <input type="date" th:field="*{date}" required />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Тип:</label>
+        <select th:field="*{type}" required>
+          <option value="">Выберите тип</option>
+          <option value="покупка">покупка</option>
+          <option value="продажа">продажа</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Сумма:</label>
+        <input type="number" step="0.01" th:field="*{sum}" required />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Сальдо входное:</label>
+        <input type="number" step="0.01" th:field="*{saldoInput}" required />
+      </div>
+      <div class="form-group">
+        <label>Сальдо выходное:</label>
+        <input type="number" step="0.01" th:field="*{saldoOutput}" required />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Сделка:</label>
+        <select th:field="*{deal.id}" required>
+          <option value="">Выберите сделку</option>
+          <option th:each="deal : ${deals}" th:value="${deal.id}" th:text="${deal.ticker} + ' - ' + ${deal.number}"></option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Субсчет:</label>
+        <select th:field="*{subAccount.id}" required>
+          <option value="">Выберите субсчет</option>
+          <option th:each="sub : ${subAccounts}" th:value="${sub.id}" th:text="${sub.name}"></option>
+        </select>
+      </div>
+    </div>
+
+    <div style="text-align: center;">
+      <button type="submit" class="btn btn-save">💾 Сохранить</button>
+      <a href="/operations" class="btn btn-cancel">❌ Отмена</a>
+    </div>
+  </form>
+</div>
+</body>
+</html>

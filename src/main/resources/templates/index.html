@@ -1,0 +1,236 @@
+<!--
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Система учета операций с ценными бумагами</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .header {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>📈 Система учета операций с ценными бумагами</h1>
+</div>
+
+<div class="container">
+    <div class="menu-grid">
+        <div class="card">
+            <h3>📋 План счетов</h3>
+            <a href="/account-plans" class="btn">Перейти</a>
+        </div>
+        <div class="card">
+            <h3>💰 Субсчета</h3>
+            <a href="/sub-accounts" class="btn">Перейти</a>
+        </div>
+        <div class="card">
+            <h3>📊 Сделки</h3>
+            <a href="/deals" class="btn">Перейти</a>
+        </div>
+        <div class="card">
+            <h3>💸 Операции</h3>
+            <a href="/operations" class="btn">Перейти</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+!-->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система учета операций с ценными бумагами</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .btn-logout {
+            display: inline-block;
+            padding: 8px 20px;
+            background: #f56565;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: transform 0.3s;
+        }
+        .btn-logout:hover {
+            transform: scale(1.05);
+            background: #c53030;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .menu-card h3 {
+            color: #333;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .menu-card p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: transform 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <div style="position: absolute; top: 20px; right: 30px;">
+        <a href="/logout" class="btn-logout">🚪 Выйти</a>
+    </div>
+    <h1>📈 Система учета операций с ценными бумагами</h1>
+    <p>Управление портфелем ценных бумаг клиентов компании</p>
+</div>
+
+<div class="container">
+    <h2 style="color: white; text-align: center; margin-bottom: 40px;">Выберите раздел для работы</h2>
+
+    <div class="menu-grid">
+        <div class="menu-card">
+            <h3>📋 План счетов</h3>
+            <p>Управление планом счетов внутреннего учета. Просмотр, добавление и редактирование счетов.</p>
+            <a href="/account-plans" class="btn">Перейти к счетам</a>
+        </div>
+
+        <div class="menu-card">
+            <h3>💰 Субсчета</h3>
+            <p>Управление субсчетами: дилерские, брокерские операции и доверительное управление.</p>
+            <a href="/sub-accounts" class="btn">Перейти к субсчетам</a>
+        </div>
+
+        <div class="menu-card">
+            <h3>📊 Сделки</h3>
+            <p>Учет сделок с ценными бумагами. Информация о покупке/продаже активов.</p>
+            <a href="/deals" class="btn">Перейти к сделкам</a>
+        </div>
+
+        <div class="menu-card">
+            <h3>💸 Операции</h3>
+            <p>Детальный учет операций по счетам с расчетом сальдо.</p>
+            <a href="/operations" class="btn">Перейти к операциям</a>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>Курсовой проект | Учет операций с ценными бумагами</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Форма сделки</title>
+  <style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .container {
+        max-width: 700px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 10px;
+        padding: 30px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    h1 { color: #333; text-align: center; }
+    .form-row { display: flex; gap: 15px; margin-bottom: 15px; }
+    .form-group { flex: 1; }
+    label { display: block; margin-bottom: 5px; font-weight: bold; }
+    input { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 5px; }
+    .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+    }
+    .btn-save { background: #48bb78; color: white; }
+    .btn-cancel { background: #718096; color: white; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1 th:if="${deal.id == null}">➕ Добавить сделку</h1>
+  <h1 th:if="${deal.id != null}">✏️ Редактировать сделку</h1>
+
+  <form action="#" th:action="@{/deals/save}" th:object="${deal}" method="post">
+    <input type="hidden" th:field="*{id}" />
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Договор:</label>
+        <input type="text" th:field="*{agreement}" required />
+      </div>
+      <div class="form-group">
+        <label>Тикер:</label>
+        <input type="text" th:field="*{ticker}" required />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Номер поручения:</label>
+        <input type="text" th:field="*{orderNumber}" required />
+      </div>
+      <div class="form-group">
+        <label>Номер сделки:</label>
+        <input type="text" th:field="*{number}" required />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Количество:</label>
+        <input type="number" step="0.01" th:field="*{quantity}" required />
+      </div>
+      <div class="form-group">
+        <label>Цена:</label>
+        <input type="number" step="0.01" th:field="*{price}" required />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Трейдер:</label>
+        <input type="text" th:field="*{trade}" required />
+      </div>
+      <div class="form-group">
+        <label>Комиссия:</label>
+        <input type="number" step="0.01" th:field="*{commission}" required />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Дата и время:</label>
+      <input type="datetime-local" th:field="*{date}" required />
+    </div>
+
+    <div style="text-align: center;">
+      <button type="submit" class="btn btn-save">💾 Сохранить</button>
+      <a href="/deals" class="btn btn-cancel">❌ Отмена</a>
+    </div>
+  </form>
+</div>
+</body>
+</html>

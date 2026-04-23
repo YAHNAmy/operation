@@ -1,0 +1,202 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>План счетов</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        ul {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        li {
+            padding: 15px;
+            margin: 10px 0;
+            background: #f7fafc;
+            border-radius: 10px;
+            color: #2d3748;
+            font-size: 1.1em;
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s;
+        }
+
+        li:hover {
+            transform: translateX(10px);
+            background: #edf2f7;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: transform 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .success-message {
+            color: #48bb78;
+            font-weight: 500;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #f0fff4;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1>📋 План счетов</h1>
+    <p>Управление планом счетов внутреннего учета</p>
+</div>
+
+<div class="container">
+    <div class="content">
+        <p class="success-message">✓ Шаблон работает! Найдено записей: <span th:text="${accountPlans.size()}"></span></p>
+
+        <ul>
+            <li th:each="plan : ${accountPlans}" th:text="${plan.name}"></li>
+        </ul>
+
+        <div style="text-align: center;">
+            <a href="/" class="btn">🏠 На главную</a>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>Курсовой проект | Учет операций с ценными бумагами</p>
+</div>
+</body>
+</html>
+-->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>План счетов</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 { color: #333; text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #667eea; color: white; }
+        tr:hover { background-color: #f5f5f5; }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 5px;
+        }
+        .btn-add { background: #48bb78; }
+        .btn-edit { background: #4299e1; }
+        .btn-delete { background: #f56565; }
+        .btn:hover { opacity: 0.8; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📋 План счетов</h1>
+
+    <div style="text-align: right;">
+        <a href="/account-plans/new" class="btn btn-add">➕ Добавить счет</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr><th>ID</th><th>Номер</th><th>Название</th><th>Тип</th><th>Действия</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="plan : ${accountPlans}">
+            <td th:text="${plan.id}">1</td>
+            <td th:text="${plan.number}">30101</td>
+            <td th:text="${plan.name}">счет клиентов</td>
+            <td th:text="${plan.type}">расчетный</td>
+            <td>
+                <a th:href="@{/account-plans/edit/{id}(id=${plan.id})}" class="btn btn-edit">✏️ Ред.</a>
+                <a th:href="@{/account-plans/delete/{id}(id=${plan.id})}" class="btn btn-delete" onclick="return confirm('Удалить?')">🗑️ Уд.</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div style="text-align: center;">
+        <a href="/" class="btn">🏠 На главную</a>
+    </div>
+</div>
+</body>
+</html>
